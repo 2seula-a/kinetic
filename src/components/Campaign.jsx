@@ -1,0 +1,7 @@
+import React, { useRef } from "react";
+import { media } from "../utils/media.js";
+
+export function Campaign() {
+  const campaign = useRef(null);
+  return <section className="campaign reveal" id="campaign"><div className="campaign-copy"><p className="eyebrow">THE KINETIC CAMPAIGN</p><h2>OWN<br />THE PACE.</h2><p>남의 속도가 아닌, 나만의 움직임으로.</p><button className="cta" type="button" onClick={() => { campaign.current?.scrollIntoView({ block: "center" }); campaign.current?.play().catch(() => {}); }}>캠페인 재생</button></div><video ref={campaign} controls playsInline preload="none" poster={media("training.webp")} src={media("campaign.mp4")} aria-label="OWN THE PACE 캠페인 영상" /></section>;
+}

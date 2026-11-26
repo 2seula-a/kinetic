@@ -1,0 +1,45 @@
+.list-more { display: flex; justify-content: center; margin-top: 24px; }
+.list-more .plain-button { background: #101010; color: #f6f6f2; }
+.list-more .plain-button:hover { color: var(--lime); }
+.community-tabs a[aria-current="page"], .board-post button[aria-pressed="true"] { color: var(--lime); }
+.community-page { min-height: 65vh; }
+.crew-schedule-heading { align-items: center; }
+.community-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.community-tabs a[aria-current="page"] { border-color: var(--lime); }
+.community-page .section-heading p { margin-top: 14px; line-height: 1.5; }
+.board-preview { margin-top: clamp(32px, 5vw, 64px); }
+.board-tools { display: flex; flex-wrap: wrap; gap: 14px; margin-block: 24px; }
+.board-tools label:nth-child(2) { flex: 1 1 230px; }
+.board-tools label, .board-form label { display: grid; gap: 6px; min-width: 0; }
+.board-tools input, .board-tools select, .board-form input:not([type="checkbox"]),
+.board-form select, .board-form textarea {
+  background: #1a1a1a;
+  border: 1px solid #666;
+  color: inherit;
+  font: inherit;
+  padding: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.board-form textarea { resize: vertical; }
+.board-form { display: grid; gap: 14px; padding: 20px; margin-block: 20px; border: 1px solid #444; }
+.board-form .detail-actions { margin-top: 0; }
+.board-form .board-checkbox { display: flex; align-items: center; }
+.board-list { list-style: none; padding: 0; margin: 16px 0 0; }
+.board-list li { background: #1a1a1a; border-block-start: 1px solid #444; }
+.board-list li:last-child { border-block-end: 1px solid #444; }
+.board-list a { display: grid; gap: 8px; padding: 18px; overflow-wrap: anywhere; }
+.board-list a:hover h3 { color: var(--lime); }
+.board-label { color: var(--lime); font-size: 0.875rem; }
+.board-meta { color: #c4c4c4; font-size: 0.875rem; line-height: 1.6; }
+.board-preview-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.board-post, .board-comments { margin-top: 28px; }
+.board-post h2 { margin: 12px 0; line-height: 1.1; overflow-wrap: anywhere; }
+.board-body { margin-top: 18px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.board-attachment { width: auto; max-width: 100%; max-height: 650px; object-fit: contain; margin-top: 20px; }
+.board-comment { padding: 16px; }
+.board-comment .detail-actions { margin-top: 12px; }
+@media (max-width: 540px) {
+  .board-tools label { flex: 1 1 100%; }
+  .board-form { padding: 14px; }
+}
