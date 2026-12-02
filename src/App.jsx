@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { HashRouter, Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { PageNavigation } from "./components/PageNavigation.jsx";
 import { AboutPage, CatalogPage } from "./pages/ServicePages.jsx";
+import { GoodsPage } from "./pages/GoodsPage.jsx";
 import { Layout } from "./components/Layout.jsx";
 import { useActivity } from "./hooks/useActivity.js";
 import { useReveal } from "./hooks/useReveal.js";
@@ -64,6 +65,7 @@ function MemberRoutes({ account }) {
       <Route path="/welcome" element={member ? <WelcomePage member={member} activityApi={activityApi} /> : <Navigate to="/login" replace />} />
       <Route path="/my-activity" element={member ? <MyActivityPage activityApi={activityApi} /> : <Navigate to="/login" state={{ returnTo }} replace />} />
       <Route path="/about" element={<AboutPage />} />
+      <Route path="/goods" element={<GoodsPage />} />
       {["movement", "challenge", "journal"].map((type) => (
         <Route key={type} path={`/${type}`} element={<CatalogPage key={type} type={type} activityApi={activityApi} />} />
       ))}

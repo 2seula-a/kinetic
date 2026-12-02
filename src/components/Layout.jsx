@@ -15,7 +15,7 @@ export function Layout({ children, account }) {
     <header className="site-header" id="top">
       <Brand />
       <nav aria-label="주요 메뉴">
-        {Object.entries({ ABOUT: "about", MOVEMENT: "movement", CHALLENGE: "challenge", COMMUNITY: "community", JOURNAL: "journal" }).map(([label, id]) => (
+        {Object.entries({ ABOUT: "about", MOVEMENT: "movement", CHALLENGE: "challenge", COMMUNITY: "community", JOURNAL: "journal", GOODS: "goods" }).map(([label, id]) => (
           <NavLink key={id} to={`/${id}`}>{label}</NavLink>
         ))}
       </nav>
@@ -36,6 +36,7 @@ export function Layout({ children, account }) {
     <main key={location.pathname}>{error && <p role="alert">로그아웃에 실패했습니다. 브라우저 저장 설정을 확인해 주세요.</p>}{children}</main>
     <footer className="site-footer">
       <Brand footer />
+      <Link className="goods-footer-link" to="/goods">GOODS</Link>
       <small>© 2026 KINETIC</small>
     </footer>
   </>;

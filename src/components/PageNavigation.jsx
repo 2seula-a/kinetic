@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate, useNavigationType } from "react-router-
 const positions = new Map();
 const titles = {
   about: "ABOUT", movement: "MOVEMENT", challenge: "CHALLENGE", community: "COMMUNITY",
-  journal: "JOURNAL", "my-activity": "MY ACTIVITY", login: "LOGIN", signup: "JOIN US", welcome: "WELCOME",
+  journal: "JOURNAL", goods: "GOODS", "my-activity": "MY ACTIVITY", login: "LOGIN", signup: "JOIN US", welcome: "WELCOME",
 };
 
 export function PageNavigation() {
