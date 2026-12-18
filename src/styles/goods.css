@@ -9,6 +9,18 @@
 .goods-hero.visible .goods-hero-copy h1 { animation: goods-slide .65s ease-out both; }
 @keyframes goods-slide { from { opacity: .3; transform: translateX(-32px); } }
 .goods-note { margin-bottom: 22px; color: #c4c4c4; line-height: 1.5; }
+.goods-hero-copy p + p { margin-top: 10px; }
+.goods-reward-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 12px; margin: 0 0 22px; }
+.goods-reward-tiers > div { border-top: 1px solid #555; padding-top: 10px; }
+.goods-reward-tiers dt, .goods-reward-badge strong, .goods-reward-status { color: var(--lime); font-weight: 800; }
+.goods-reward-tiers dd { margin: 6px 0 0; }
+.goods-reward-badge { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: .875rem; color: #c4c4c4; }
+.goods-reward-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid #555; }
+.goods-reward-section p { margin-top: 8px; line-height: 1.5; }
+.goods-reward-progress { display: block; width: 100%; height: 12px; margin-top: 12px; accent-color: var(--lime); }
+.goods-reward-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 20px; }
+.goods-reward-actions .cta { margin: 0; }
+.goods-purchase-notice { margin-top: 10px; }
 .goods-grid { align-items: stretch; }
 .goods-card { display: flex; flex-direction: column; padding: 0; text-align: left; color: inherit; }
 .goods-card-image { display: block; overflow: hidden; width: 100%; padding: 0; border: 0; background: #171717; }
@@ -26,6 +38,7 @@
 .goods-swatch span { width: 100%; height: 100%; border: 1px solid #777; border-radius: 50%; }
 .goods-swatch[aria-pressed="true"], .goods-swatch:hover { border-color: var(--lime); }
 .goods-design { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 6vw, 88px); background: #1a1a1a; }
+.goods-design-video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center; }
 .goods-design dl, .goods-dialog dl { margin: 0; }
 .goods-design dl > div, .goods-dialog dl > div { display: grid; gap: 6px; border-top: 1px solid #555; padding: 16px 0; }
 .goods-design dt, .goods-dialog dt { color: var(--lime); font-weight: 800; }
@@ -41,6 +54,7 @@
 .goods-dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .goods-dialog h2 { font-size: clamp(1.65rem, 5vw, 3rem); margin: 18px 0 10px; }
 .goods-detail-photos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: 12px; margin: 18px 0; }
+.goods-detail-photos--single { grid-template-columns: minmax(0, 420px); justify-content: center; }
 .site-footer .goods-footer-link { font-weight: 800; }
 .site-footer .goods-footer-link:hover { color: var(--lime); }
 @media (min-width: 1201px) and (max-width: 1439px) { .site-header:has(a[href="#/goods"]) nav { column-gap: clamp(12px, 1.45vw, 22px); } }

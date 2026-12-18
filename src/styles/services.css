@@ -9,6 +9,38 @@
 .service-hero h1 { font-size: clamp(2.65rem, 6.3vw, 7rem); overflow-wrap: anywhere; }
 .service-hero p, .service-editorial p { line-height: 1.65; }
 .service-hero img { aspect-ratio: 1.45; object-fit: cover; }
+.movement-hero-slides { position: relative; min-width: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #222; touch-action: pan-y pinch-zoom; }
+.service-hero .movement-hero-slides img {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-height: none;
+  aspect-ratio: auto; object-fit: cover; object-position: center;
+  opacity: 0; transition: opacity .8s ease-in-out;
+}
+.service-hero .movement-hero-slides img[data-active="true"] { opacity: 1; }
+.movement-hero-indicators { position: absolute; right: 8px; bottom: 8px; display: flex; }
+.movement-hero-indicators button {
+  display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  border: 0; background: transparent;
+}
+.movement-hero-indicators button::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%;
+  background: #171717; border: 1px solid #fff;
+}
+.movement-hero-indicators button[aria-pressed="true"]::before { background: var(--lime); border-color: var(--lime); }
+@media (prefers-reduced-motion: reduce) {
+  .service-hero .movement-hero-slides img { transition: none; }
+}
+.service-hero-video-frame { position: relative; min-width: 0; }
+.service-hero-video-frame .service-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+}
+.service-hero-video-frame .service-hero-video[data-playing="true"] { opacity: 1; }
+.service-hero img.community-hero-image { width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 9; object-fit: contain; }
 .service-editorial {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
@@ -16,6 +48,14 @@
   align-items: center;
 }
 .service-editorial img { aspect-ratio: 1.45; object-fit: cover; }
+.service-hero img.about-editorial-image,
+.service-editorial img.about-editorial-image {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1672 / 941;
+  object-fit: contain;
+}
 .service-editorial h2 { overflow-wrap: anywhere; }
 .service-editorial .eyebrow { margin-bottom: 14px; }
 .service-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -24,6 +64,25 @@
 .service-values dt span { color: var(--lime); font-size: 1rem; }
 .service-values dd { margin: 10px 0 0; line-height: 1.5; }
 .service-links, .service-filters { display: flex; flex-wrap: wrap; gap: 12px; }
+.movement-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.movement-category-card {
+  position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: 10px; min-width: 0; min-height: 176px; padding: 26px 38px 26px 22px; text-align: left;
+  background: #1a1a1a; border: 1px solid #444; transition: border-color .25s ease;
+}
+.movement-category-card strong {
+  font-family: var(--display); font-size: clamp(1.3rem, 3vw, 3.3rem);
+  font-weight: 950; line-height: 1; letter-spacing: -.05em; overflow-wrap: anywhere;
+  transition: color .25s ease;
+}
+.movement-category-label { color: #c4c4c4; font-size: .875rem; }
+.movement-category-arrow { position: absolute; top: 16px; right: 16px; color: var(--lime); font-size: 1.25rem; }
+.movement-category-card:is(:hover, :focus-visible, [aria-pressed="true"]) { border-color: var(--lime); }
+.movement-category-card:is(:hover, :focus-visible, [aria-pressed="true"]) strong { color: var(--lime); }
+.movement-guide-grid .card-image img { object-fit: cover; object-position: center top; }
+.movement-guide-grid .content-card:hover .card-image img { transform: none; }
+@media (max-width: 620px) { .movement-category-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .movement-category-card, .movement-category-card strong { transition: none; } }
 .service-view-all { display: inline-block; margin-top: 18px; font-weight: 800; }
 .service-view-all:hover, .site-header nav a[aria-current="page"], .site-header .activity-link[aria-current="page"] { color: var(--lime); }
 .service-featured .challenge-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }

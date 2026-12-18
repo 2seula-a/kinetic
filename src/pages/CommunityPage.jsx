@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ServiceHero } from "../components/ServiceHero.jsx";
+import { publicAsset } from "../utils/media.js";
 import { BackToList, DetailLink, useContentTitle } from "../components/PageNavigation.jsx";
 import { CrewScheduleList } from "../components/CrewScheduleList.jsx";
 import { ExpandableList } from "../components/ExpandableList.jsx";
@@ -71,7 +72,10 @@ export function CommunityPage({ board, activityApi, member, requestLogin, showBo
   const crew = communities.filter((item) => (!crewCategory || item.category === crewCategory) &&
     (!region || item.region === region));
 
-  return <><ServiceHero line="STRONGER" accent="TOGETHER." copy="함께 움직이고, 서로의 도전을 응원하세요." image="hero.webp" />
+  return <><ServiceHero line="STRONGER" accent="TOGETHER." copy="함께 움직이고, 서로의 도전을 응원하세요."
+    imageSrc={publicAsset("images/COMMUNITY/COMMUNITY.webp")}
+    imageAlt="손을 한곳에 모으고 서로를 응원하는 운동 크루"
+    imageClassName="community-hero-image" />
   <section className="section community-page reveal">
     <CommunityTabs />
     {showBoard ? <>
@@ -80,7 +84,6 @@ export function CommunityPage({ board, activityApi, member, requestLogin, showBo
           <p>당신의 움직임을 기록하고, 서로의 도전을 응원하세요.</p></div>
         <button className="cta" type="button" onClick={() => member ? setWriting(true) : requestLogin()}>+ 글쓰기</button>
       </div>
-      <p className="account-note">이 브라우저의 테스트 계정끼리 게시글을 공유합니다.</p>
       {writing && <PostForm onCancel={() => setWriting(false)} onSave={(fields) => {
         const id = board.savePost(fields);
         if (id) navigate(`${boardPath}/${id}`);
@@ -101,7 +104,6 @@ export function CommunityPage({ board, activityApi, member, requestLogin, showBo
     </> : <>
       <CrewScheduleList items={crew} scope={`${crewCategory}:${region}`}
         activity={activityApi.activity} action={activityApi.toggleCommunity}>
-      <p className="account-note">모임 장소와 일정은 테스트용 예시이며 신청은 실제 예약으로 이어지지 않습니다.</p>
       <div className="board-tools">
         <label>활동 유형<select value={crewCategory} onChange={(event) => setFilter("category", event.target.value)}>
           <option value="">전체</option>

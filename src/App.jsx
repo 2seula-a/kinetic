@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { HashRouter, Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { PageNavigation } from "./components/PageNavigation.jsx";
 import { AboutPage, CatalogPage } from "./pages/ServicePages.jsx";
+import { JournalDetailPage, JournalPage } from "./pages/JournalPage.jsx";
 import { GoodsPage } from "./pages/GoodsPage.jsx";
 import { Layout } from "./components/Layout.jsx";
 import { useActivity } from "./hooks/useActivity.js";
@@ -48,8 +49,12 @@ function MemberRoutes({ account }) {
     toggleMovement: requireMember(activity.toggleMovement),
     toggleJournal: requireMember(activity.toggleJournal),
     requestCancel: requireMember((id) => setPrompt({ id })),
+    requestRestart: requireMember((id) => setPrompt({ restartId: id })),
   };
-  const close = () => dialog.current.close();
+  const close = () => {
+    dialog.current.close();
+    setPrompt(null);
+  };
 
   const communityProps = { board, member, requestLogin, activityApi };
   return <>
@@ -65,8 +70,10 @@ function MemberRoutes({ account }) {
       <Route path="/welcome" element={member ? <WelcomePage member={member} activityApi={activityApi} /> : <Navigate to="/login" replace />} />
       <Route path="/my-activity" element={member ? <MyActivityPage activityApi={activityApi} /> : <Navigate to="/login" state={{ returnTo }} replace />} />
       <Route path="/about" element={<AboutPage />} />
-      <Route path="/goods" element={<GoodsPage />} />
-      {["movement", "challenge", "journal"].map((type) => (
+      <Route path="/goods" element={<GoodsPage member={member} activity={activityApi.activity} />} />
+      <Route path="/journal" element={<JournalPage activityApi={activityApi} />} />
+      <Route path="/journal/:id" element={<JournalDetailPage activityApi={activityApi} />} />
+      {["movement", "challenge"].map((type) => (
         <Route key={type} path={`/${type}`} element={<CatalogPage key={type} type={type} activityApi={activityApi} />} />
       ))}
       <Route path="/community" element={<CommunityPage {...communityProps} />} />
@@ -77,7 +84,8 @@ function MemberRoutes({ account }) {
       <Route path="/:type/:id" element={<DetailPage activityApi={activityApi} />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
-    <dialog ref={dialog} className="activity-dialog" aria-labelledby="activity-dialog-title" onClose={() => setPrompt(null)}>
+    <dialog ref={dialog} className="activity-dialog" aria-labelledby="activity-dialog-title"
+      onClose={(event) => { if (!event.currentTarget.open) setPrompt(null); }}>
       {prompt?.login ? <>
         <h2 id="activity-dialog-title">KINETIC과 함께 움직여 보세요.</h2>
         <p>로그인 후 활동에 참여할 수 있습니다.</p>
@@ -85,6 +93,13 @@ function MemberRoutes({ account }) {
           <Link className="cta" to="/login" state={{ returnTo }} onClick={close}>로그인</Link>
           <Link className="text-link" to="/signup" state={{ returnTo }} onClick={close}>회원가입</Link>
           <button className="plain-button" type="button" onClick={close}>닫기</button>
+        </div>
+      </> : prompt?.restartId ? <>
+        <h2 id="activity-dialog-title">챌린지에 다시 참여하시겠어요?</h2>
+        <p>현재 챌린지의 미션 진행률이 초기화되며, 이전 완료 기록은 유지됩니다.</p>
+        <div className="detail-actions">
+          <button className="plain-button" type="button" onClick={close}>취소</button>
+          <button className="cta" type="button" onClick={() => { activity.restartChallenge(prompt.restartId); close(); }}>재참여</button>
         </div>
       </> : prompt?.crewId ? <>
         <h2 id="activity-dialog-title">{prompt.cancelling ? "모임 신청을 취소하시겠습니까?" : "모임에 참가 신청하시겠습니까?"}</h2>

@@ -53,3 +53,35 @@
 button:disabled { cursor: default; opacity: 0.7; }
 @media (max-width: 780px) { .detail-page { grid-template-columns: 1fr; } .detail-visual { min-height: 380px; max-height: 58vh; } }
 @media (max-width: 540px) { .detail-visual { min-height: 280px; } .activity-list a { flex-direction: column; gap: 7px; } }
+
+.crew-schedule-heading ~ .expandable-list .content-grid--community .card-image img,
+.crew-detail-visual img {
+  filter: saturate(0.85) brightness(0.92) contrast(1.08);
+}
+.detail-visual.crew-detail-visual,
+.detail-visual.challenge-detail-visual {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  max-height: none;
+}
+.crew-detail-visual img,
+.challenge-detail-visual img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(78vh, 840px);
+  object-fit: contain;
+}
+.detail-visual.movement-detail-visual {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  max-height: none;
+}
+.movement-detail-visual img {
+  width: min(100%, 78vh);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}

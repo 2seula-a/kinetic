@@ -44,7 +44,7 @@ export function HomePage({ activityApi, posts }) {
       {["전체", "초급", "중급", "고급"].map((level) => (
         <button key={level} type="button" aria-pressed={difficulty === level} onClick={() => setParams((previous) => { const next = new URLSearchParams(previous); next.delete("section"); next.set("level", level); return next; }, { replace: true })}>{level}</button>
       ))}
-    </div></div><ExpandableList key={`${filter}:${difficulty}`} items={visibleChallenges}>{(items) => (items.length ? <ContentGrid items={items} type="challenge" activity={activity} action={startChallenge} onCancel={activityApi.requestCancel} /> : <p className="empty-state">해당 조건의 챌린지가 없습니다.</p>)}</ExpandableList><ViewAll to="/challenge">VIEW ALL CHALLENGES</ViewAll></section>
+    </div></div><ExpandableList key={`${filter}:${difficulty}`} items={visibleChallenges}>{(items) => (items.length ? <ContentGrid items={items} type="challenge" activity={activity} action={startChallenge} onCancel={activityApi.requestCancel} onRestart={activityApi.requestRestart} /> : <p className="empty-state">해당 조건의 챌린지가 없습니다.</p>)}</ExpandableList><ViewAll to="/challenge">VIEW ALL CHALLENGES</ViewAll></section>
     <Campaign />
     <section className="section reveal" id="community">
       <CrewScheduleList items={byCategory(communities)} scope={filter} activity={activity} action={toggleCommunity} />

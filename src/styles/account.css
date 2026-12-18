@@ -79,6 +79,8 @@
 }
 .challenge-card-actions .card-action span { flex: none; }
 .challenge-card-actions .challenge-card-complete { color: var(--lime); background: none; }
+.challenge-restart { padding: 5px 7px; border: 1px solid currentColor; background: transparent; color: var(--lime); white-space: nowrap; }
+.challenge-restart:hover { background: var(--lime); color: #111; }
 .activity-dialog {
   width: min(540px, calc(100% - 32px)); color: inherit; background: #171717;
   border: 1px solid #666; padding: clamp(20px, 5vw, 38px);
