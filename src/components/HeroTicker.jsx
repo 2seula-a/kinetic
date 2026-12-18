@@ -1,13 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
-import { media } from "../utils/media.js";
+import { media, publicAsset } from "../utils/media.js";
 
 export function Hero() {
   const video = useRef(null);
   const [playing, setPlaying] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
       if (!video.current) return;
+      setAutoPlay(!preference.matches);
       if (preference.matches) video.current.pause();
       else video.current.play().catch(() => {});
     };
@@ -19,11 +21,12 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <video
         ref={video}
+        autoPlay={autoPlay}
         muted
         loop
         playsInline
-        poster={media("hero.webp")}
-        src={media("hero.mp4")}
+        poster={publicAsset("images/KINETIC_HOME_HERO_READY_TO_MOVE.webp")}
+        src={media("kinetic-home-hero.mp4")}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         aria-hidden="true"

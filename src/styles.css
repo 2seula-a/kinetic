@@ -113,7 +113,7 @@ nav button {
 }
 .hero video {
   object-fit: cover;
-  object-position: 65% center;
+  object-position: 75% 30%;
   z-index: -2;
 }
 .hero::after {
@@ -394,6 +394,9 @@ h2 {
   aspect-ratio: 16 / 9;
   object-fit: contain;
 }
+.campaign video.campaign-widescreen.campaign-poster {
+  object-fit: cover;
+}
 .story {
   display: grid;
   grid-template-columns: 1fr 0.62fr;
@@ -454,7 +457,7 @@ h2 {
 }
 @media (max-width: 540px) {
   .hero video {
-    object-position: 67% center;
+    object-position: 78% 30%;
   }
   .hero::after {
     background: linear-gradient(90deg, #090909d9, #09090945);

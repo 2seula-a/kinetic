@@ -76,9 +76,6 @@ export function Layout({ children, account }) {
       </main>
       <footer className="site-footer">
         <Brand footer />
-        <Link className="goods-footer-link" to="/goods">
-          GOODS
-        </Link>
         <small>© 2026 KINETIC</small>
       </footer>
     </>

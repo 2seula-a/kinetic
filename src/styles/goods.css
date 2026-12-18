@@ -55,8 +55,6 @@
 .goods-dialog h2 { font-size: clamp(1.65rem, 5vw, 3rem); margin: 18px 0 10px; }
 .goods-detail-photos { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: 12px; margin: 18px 0; }
 .goods-detail-photos--single { grid-template-columns: minmax(0, 420px); justify-content: center; }
-.site-footer .goods-footer-link { font-weight: 800; }
-.site-footer .goods-footer-link:hover { color: var(--lime); }
 @media (min-width: 1201px) and (max-width: 1439px) { .site-header:has(a[href="#/goods"]) nav { column-gap: clamp(12px, 1.45vw, 22px); } }
 @media (max-width: 780px) {
   .goods-page .goods-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }

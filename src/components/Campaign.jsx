@@ -1,8 +1,9 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { media } from "../utils/media.js";
 
-export function Campaign({ video = "campaign.mp4", widescreen = false } = {}) {
+export function Campaign({ video = "campaign.mp4", poster = "training.webp", widescreen = false } = {}) {
   const campaign = useRef(null);
+  const [hasPlayed, setHasPlayed] = useState(false);
   return (
     <section className="campaign reveal" id="campaign">
       <div className="campaign-copy">
@@ -25,12 +26,14 @@ export function Campaign({ video = "campaign.mp4", widescreen = false } = {}) {
         </button>
       </div>
       <video
-        className={widescreen ? "campaign-widescreen" : undefined}
+        className={widescreen ? `campaign-widescreen${hasPlayed ? "" : " campaign-poster"}` : undefined}
         ref={campaign}
         controls
         playsInline
         preload="none"
-        poster={media("training.webp")}
+        poster={media(poster)}
+        onPlaying={() => setHasPlayed(true)}
+        onEmptied={() => setHasPlayed(false)}
         src={media(video)}
         aria-label="OWN THE PACE 캠페인 영상"
       />

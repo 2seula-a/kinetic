@@ -1,0 +1,19 @@
+.home-category-link {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.home-category-link > img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+.home-category-link .movement-category-card {
+  flex: 1;
+}
+.home-category-link:is(:hover, :focus-visible) .movement-category-card {
+  border-color: var(--lime);
+}
+.home-category-link:is(:hover, :focus-visible) .movement-category-card strong {
+  color: var(--lime);
+}

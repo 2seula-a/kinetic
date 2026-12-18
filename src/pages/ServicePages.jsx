@@ -98,7 +98,7 @@ export function AboutPage() {
           ))}
         </dl>
       </section>
-      <Campaign video="KINETIC_CAMPAIGN.mp4" widescreen />
+      <Campaign video="KINETIC_CAMPAIGN.mp4" poster="KINETIC_CAMPAIGN_SCENE02_FOCUS.webp" widescreen />
       <section className="story reveal">
         <h2>
           ALWAYS
